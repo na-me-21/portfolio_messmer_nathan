@@ -8,13 +8,21 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #eef4fb;
-    background-image: url('fond-ingenieur-mecanique.png'); /* Remplace par le nom de ton image de fond */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* --- FOND FIXE PERSONNALISÉ --- */
+#bg-fixed {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #eef4fb;
+    background-image: url('fond-ordi.png');
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
-    background-attachment: fixed; /* Maintient le fond figé lors du défilement */
-    color: #333;
-    line-height: 1.6;
 }
 
 /* --- ÉCRAN INTRODUCTIF NOIR --- */
@@ -447,17 +455,19 @@ body {
     margin-bottom: 0;
     padding: 14px 18px;
     border-radius: 6px;
+    border-left-width: 4px;
+    border-left-style: solid;
     min-width: 0;
 }
 
 .tech-solutions-box {
     background: #eef6ff;
-    border-left: 4px solid #0056b3;
+    border-left-color: #0056b3;
 }
 
 .software-used-box {
     background: #fffdf5;
-    border-left: 4px solid #f5b800;
+    border-left-color: #f5b800;
 }
 
 .tech-solutions-box h5,
@@ -621,6 +631,7 @@ body {
 
 .trace-box img.photo {
     height: 300px;
+    max-width: 100%;
     width: auto;
     object-fit: cover;
     border-radius: 6px;
@@ -652,6 +663,10 @@ body {
 .skill-card h4 {
     margin-bottom: 8px;
     color: #bc8f06;
+}
+
+.skill-card .logiciel {
+    display: block;
 }
 
 .skill-item {
@@ -703,6 +718,7 @@ body {
 /* --- LIGHTBOX --- */
 .photo {
     cursor: zoom-in;
+    max-width: 100%;
     transition: transform 0.2s ease;
 }
 
@@ -751,11 +767,29 @@ body {
 @media screen and (max-width: 768px) {
     body {
         font-size: 14px;
-        background-attachment: scroll; /* Évite les saccades d'image fixe sur certains mobiles */
+        overflow-x: hidden;
+    }
+
+    /* Répétition du motif uniquement sur téléphone */
+    #bg-fixed {
+        background-image: url('fond-telephone.png');
+        background-repeat: repeat;
+        background-position: 0 0;
+        background-size: 320px auto;
+    }
+
+    .wide-container {
+        width: 96%;
+        padding-bottom: 30px;
     }
 
     #main-content {
         padding: 10px;
+    }
+
+    .tab-content,
+    .portfolio-header {
+        padding: 16px;
     }
 
     .header-profile {
@@ -771,6 +805,21 @@ body {
         font-size: 1.6rem;
     }
 
+    /* Barre d'onglets : alignement à gauche pour ne pas couper "Présentation" */
+    .portfolio-nav {
+        justify-content: flex-start;
+        padding: 8px 10px 4px 10px;
+        gap: 4px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-tab {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        scroll-snap-align: start;
+    }
+
     .timeline-item {
         flex-direction: column-reverse;
         align-items: flex-start;
@@ -780,5 +829,39 @@ body {
     .company-logo {
         width: 50px;
         height: 50px;
+    }
+
+    /* Photos et vidéos : jamais plus larges que leur conteneur */
+    .trace-box {
+        padding: 10px;
+        width: 100%;
+    }
+
+    .trace-box img.photo {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 220px;
+        object-fit: cover;
+    }
+
+    .portfolio-video {
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    /* Cartouche Logiciels : logos sous le texte pour éviter tout chevauchement */
+    .software-usage-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .software-used-box .mini-logos {
+        justify-content: flex-start;
+    }
+
+    .software-used-box .mini-logos img {
+        height: 28px;
     }
 }
